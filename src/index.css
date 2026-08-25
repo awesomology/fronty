@@ -1,0 +1,36 @@
+@font-face {
+  font-family: 'inter';
+  src: url(./styles/fonts/Inter/static/Inter_18pt-Regular.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'inter-semi-bold';
+  src: url(./styles/fonts/Inter/static/Inter_18pt-SemiBold.ttf);
+}
+@font-face {
+  font-family: 'inter-bold';
+  src: url(./styles/fonts/Inter/static/Inter_18pt-ExtraBold.ttf);
+}
+body {
+  margin: 0;
+  color: #0a0402;
+  background: #d1e3fa;
+  box-sizing: border-box;
+  max-width: 100vw;
+  overflow-x: hidden;
+
+  h1, h2, h3, h4, h5, h6, p, div, button, a {
+    font-family: 'inter', sans-serif;
+    color: #0a0402;
+    font-size: 14px;
+    margin: 0;
+  }
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+    align-items: center;
+  }
+  a {
+    text-decoration: none;
+  }
+}

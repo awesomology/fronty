@@ -1,0 +1,383 @@
+:root {
+    --btn-shadow: inset 1px -3px 4px rgba(10, 4, 2, 0.15), inset -1px 0 4px rgba(10, 4, 2, 0.15);
+    --btn-shadow-color: inset 1px -3px 4px #1c72b8, inset -1px 0 4px #1c72b8;
+}
+.header {
+    padding: 7px 40px;
+    display: block;
+    margin-bottom: 60px;
+
+    .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    .leftTop {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+
+        img {
+            width: 100px;
+            height: 40px;
+        }
+        ul {
+            display: flex;
+            list-style: none;
+            gap: 17px;
+            align-items: center;
+
+            a {
+                font-size: 14px;
+            }
+        }
+
+        .arrow {
+            margin-left: auto;
+            transition: transform 0.2s ease;
+            color: #ffffff;  /* Dark gray color */
+        }
+
+        .arrowUp {
+            transform: rotate(180deg);
+            color: #E91908;  /* Red when open */
+        }
+    }
+    .rightTop {
+        display: flex;
+        gap: 6px;
+
+        a {
+            padding: 8px 15px;
+            border-radius: 8px;
+            box-shadow: var(--btn-shadow);
+
+            &:hover {
+                background-color: rgba(10, 4, 2, 0.15);
+            }
+        }
+        .reg {
+            background-color: #248fe7;
+            box-shadow: var(--btn-shadow-color);
+
+            &:hover {
+                background-color: #1c72b8;
+            }
+        }
+    }
+    .dropDown {
+        opacity: 0;
+        transition: opacity 0.7 ease;
+    }
+    .dropDownEffect {
+        display: flex;
+        opacity: 1;
+        justify-content: space-between;
+        padding-top: 40px;
+
+        .columns {
+            .options {
+                display: flex;
+                align-items: start;
+                gap: 15px;
+                padding: 20px 0;
+
+                div {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                }
+            }
+
+            h2 {
+                font-family: 'inter-semi-bold', sans-serif;
+            }
+            h3 {
+                font-family: 'inter-semi-bold', sans-serif;
+                font-size: 12px;
+            }
+        }
+    }
+}
+section {
+    margin: 60px 0 90px 0;
+    padding: 0 30px;
+}
+section.intro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .container {
+        display: flex;
+        justify-content: space-between;
+        max-height: 400px;
+        width: 65%;
+        background-color: #ffffff85;
+        border-radius: 20px;
+        overflow: hidden;
+
+        .structure {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 20px;
+            gap: 25px;
+
+            .btns {
+                display: flex;
+                gap: 8px;
+            }
+            h2 {
+                min-width: 420px;
+                font-size: 40px;
+                font-family: 'inter-bold', sans-serif;
+                margin: 20px 0;
+            }
+            p {
+                font-size: 13px;
+                min-width: 420px;
+            }
+            a {
+                padding: 8px 15px;
+                border-radius: 8px;
+                box-shadow: var(--btn-shadow);
+
+                &:hover {
+                    background-color: rgba(10, 4, 2, 0.15);
+                }
+            }
+            .reg {
+                background-color: #248fe7;
+                box-shadow: var(--btn-shadow-color);
+
+                &:hover {
+                    background-color: #1c72b8;
+                }
+            }
+        }
+    }
+}
+section.features {
+    display: grid;
+    justify-content: center;
+    gap: 60px;
+
+    .topF {
+        display: grid;
+        gap: 20px;
+        justify-content: center;
+
+        h1, h3 {
+            text-align: center;
+        }
+        h1 {
+            font-family: 'inter-bold', sans-serif;
+            font-size: 40px;
+        }
+        h3 {
+            font-size: 12px;
+        }
+    }
+    .bottomF {
+        display: flex;
+        gap: 15px;
+
+        .text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 25px 25px 15px 15px;
+            gap: 10px;
+            background-color: #ffffff85;
+
+            h2 {
+                font-size: 20px;
+            }
+            a {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                padding: 10px 0;
+                max-width: fit-content;
+                max-height: 13.99px;
+                
+                .arrow {
+                    margin-left: auto;
+                    transition: transform 0.2s ease;
+                }
+                &:hover .arrow {
+                    transform: translateX(5px);
+                }
+            }
+        }
+        .first {
+            display: flex;
+            max-height: 370px;
+            border-radius: 8px;
+            overflow: hidden;
+            
+            p {
+                min-width: 230px;
+            }
+        }
+        .second {
+            display: block;
+            max-width: 287px;
+            max-height: 370px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+    }
+}
+section.growth {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    .topG {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 100px;
+
+        .topGLeft {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            h1 {
+                min-width: 440px;
+                font-size: 50px;
+            }
+        }
+        .topGRight {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            gap: 20px;
+            
+            p {
+                width: 500px;
+            }
+        }
+        a {
+            padding: 8px 15px;
+            border-radius: 8px;
+            box-shadow: var(--btn-shadow);
+
+            &:hover {
+                background-color: rgba(10, 4, 2, 0.15);
+            }
+        }
+    }
+    .bottomG {
+        display: flex;
+        justify-content: space-between;
+
+        .first {
+            background-color: #ffffff85;
+            width: 516px;
+            padding: 0;
+        }
+        .second {
+            width: fit-content;
+            .image {
+                max-width: 100%;
+                img {
+                    width: 100%;
+                }
+            }
+            .text {
+                background-color: #ffffff85;
+                padding: 20px 0;
+                width: 100%;
+                border-radius: 10px;
+                text-align: center;
+            }
+        }
+        &> div {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            padding: 0 50px;
+            border-radius: 10px;
+        }
+        h1 {
+            font-size: 80px;
+        }
+    }
+}
+section.steps {
+    background: #1c72b8;
+    h1, h2, h3, p, a {
+        color: #ffffff;
+    }
+    .step {
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+        padding: 40px;
+
+        &> div {
+            border-bottom: 1px solid #bbd7ee5d;
+            padding-bottom: 100px;
+        }
+        .head {
+            display: flex;
+            gap: 12px;
+        }
+        .main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 300px;
+
+            .text {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+
+                .btns {
+                    display: flex;
+                    align-items: center;
+                    gap: 15px;
+
+                    a {
+                        display: flex;
+                        align-items: center;
+                        gap: 4px;
+
+                        .arrow {
+                            margin-left: auto;
+                            transition: transform 0.2s ease;
+                        }
+                        &:hover .arrow {
+                            transform: translateX(5px);
+                        }
+                    }
+                    .reg {
+                        max-width: fit-content;
+                        padding: 8px 15px;
+                        border-radius: 8px;
+                        background-color: #1c72b8;
+                        box-shadow: inset 1px -3px 4px #bbd7ee5d, inset -1px 0 4px #bbd7ee5d;
+
+                        &:hover {
+                            background-color: #248fe7;
+                        }
+                    }
+                }
+                h1 {
+                    font-size: 45px;
+                }
+            }
+        }
+        img {
+            width: 32%;
+            height: 32%;
+        }
+    }
+}

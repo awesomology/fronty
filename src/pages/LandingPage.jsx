@@ -1,0 +1,397 @@
+import React, { useRef, useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import Logo from '../assets/logo.svg'
+import Marker from '../assets/marker.svg'
+import Pic1 from '../assets/pic1.svg'
+import Pic2 from '../assets/pic2.svg'
+import Pic3 from '../assets/pic3.svg'
+import Pic4 from '../assets/pic4.svg'
+import Pic5 from '../assets/pic5.svg'
+import Pic6 from '../assets/pic6.svg'
+import Pic7 from '../assets/pic7.svg'
+import styles from '../styles/LandingPage.module.css'
+
+function LandingPage() {
+  const isLoggedIn = localStorage.getItem('stoken')
+  const [ isOpen, setIsOpen ] = useState(false)
+  const dropdownRef = useRef(null)
+  const dropdownBtn = useRef(null)
+  console.log(isLoggedIn)
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target) && dropdownBtn.current && !dropdownBtn.current.contains(event.target)) {
+        setIsOpen(false)
+      }
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === 'Escape' && isOpen) {
+        setIsOpen(false)
+      }
+    }
+    
+    // Add event listener when dropdown is open
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+      document.addEventListener('keydown', handleKeyDown)
+    }
+    
+    // Cleanup event listener
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen])
+
+  const toggleDropdown = (e) => {
+    e.preventDefault() // Prevent navigation
+    e.stopPropagation() // Stop event from bubbling
+    setIsOpen(!isOpen)
+  }
+  return (
+    <>
+      <header className={styles.header}>
+        <div className={styles.top}>
+          <div className={styles.leftTop}>
+            <img src={Logo} alt="Swiss Bank Logo" />
+            <ul>
+              <li>
+                <Link to="/about">About us</Link>
+              </li>
+              <li>
+                <Link to="/services">Services</Link>
+              </li>
+              <li>
+                <Link to="/blog">Blog</Link>
+              </li>
+              <li>
+                <Link ref={dropdownBtn} style={{ display: 'flex', alignItems: 'center', textAlign: 'center' }} onClick={toggleDropdown} to='#'>
+                  Resources
+                  <svg 
+                    className={`${styles.arrow} ${isOpen ? styles.arrowUp : ''}`}
+                    width="14" 
+                    height="14" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="#0a0402" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div className={styles.rightTop}>
+            <Link to='/login'>Sign In</Link>
+            <Link to='/register' className={styles.reg}>Register</Link>
+          </div>
+        </div>
+        { isOpen && (
+          <div className={`${styles.dropDown} ${isOpen ? styles.dropDownEffect : ''}`} ref={dropdownRef}>
+            <div className={styles.columns}>
+              <h3>Getting started</h3>
+              <div className={styles.options}>
+                <img src={Marker} alt=">" />
+                <div>
+                  <h2>Open account</h2>
+                  <p>Start banking in minutes with our app</p>
+                </div>
+              </div>
+              <div className={styles.options}>
+                <img src={Marker} alt=">" />
+                <div>
+                  <h2>Mobile banking</h2>
+                  <p>Manage money from anywhere anytime</p>
+                </div>
+              </div>
+              <div className={styles.options}>
+                <img src={Marker} alt=">" />
+                <div>
+                  <h2>Our platform</h2>
+                  <p>Built for speed and security</p>
+                </div>
+              </div>
+              <div className={styles.options}>
+                <img src={Marker} alt=">" />
+                <div>
+                  <h2>Security features</h2>
+                  <p>Your funds protected always</p>
+                </div>
+              </div>
+            </div>
+            <div className={styles.columns}>
+              <h3>Banking essentials</h3>
+              <div className={styles.options}>
+                <img src={Marker} alt=">" />
+                <div>
+                  <h2>Accounts</h2>
+                  <p>Choose the right account for you</p>
+                </div>
+              </div>
+              <div className={styles.options}>
+                <img src={Marker} alt=">" />
+                <div>
+                  <h2>Transfers</h2>
+                  <p>Send money fast and easy</p>
+                </div>
+              </div>
+              <div className={styles.options}>
+                <img src={Marker} alt=">" />
+                <div>
+                  <h2>Payments</h2>
+                  <p>Pay bills without the hassle</p>
+                </div>
+              </div>
+              <div className={styles.options}>
+                <img src={Marker} alt=">" />
+                <div>
+                  <h2>Savings</h2>
+                  <p>Grow your money over time</p>
+                </div>
+              </div>
+            </div>
+            <div className={styles.columns}>
+              <h3>Learn more</h3>
+              <div className={styles.options}>
+                <img src={Marker} alt=">" />
+                <div>
+                  <h2>Digital banking</h2>
+                  <p>Everything you need in one place</p>
+                </div>
+              </div>
+              <div className={styles.options}>
+                  <img src={Marker} alt=">" />
+                  <div>
+                    <h2>Insights</h2>
+                    <p>Track spending and save smarter</p>
+                  </div>
+              </div>
+              <div className={styles.options}>
+                  <img src={Marker} alt=">" />
+                  <div>
+                    <h2>Support</h2>
+                    <p>Help when you need it most</p>
+                  </div>
+              </div>
+              <div className={styles.options}>
+                  <img src={Marker} alt=">" />
+                  <div>
+                    <h2>Contact us</h2>
+                    <p>Reach our team anytime</p>
+                  </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+      <section className={styles.intro}>
+        <div className={styles.container}>
+          <div className={styles.structure}>
+            <div>
+              <h2>Banking that moves with you</h2>
+              <p>Manage your money from anywhere. Swiss International Bank puts your finances in your pocket with a mobile-first platform built for the modern world.</p>
+            </div>
+            <div className={styles.btns}>
+              <Link className={styles.reg} to={isLoggedIn ? '/home' : '/login'}>Get started</Link>
+              <Link to='/about'>Learn more</Link>
+            </div>
+          </div>
+          <img src={Pic1} alt="" />
+        </div>
+      </section>
+      <section className={styles.features}>
+        <div className={styles.topF}>
+          <h3>Features</h3>
+          <h1>What make us different</h1>
+          <p>Bank with complete control from you phone, anytime and anywhere you need it.</p>
+        </div>
+        <div className={styles.bottomF}>
+          <div className={styles.first}>
+            <div className={styles.text}>
+              <h3>Security</h3>
+              <h2>Secure mobile banking</h2>
+              <p>Your money stays protected with military-grade encryption and biometric authentication.</p>
+              <Link to={'/about'}>
+                Learn
+                <svg 
+                    className={styles.arrow}
+                    width="14" 
+                    height="14" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="#0a0402" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="10 5 16 13 10 20" />
+                  </svg>
+              </Link>
+            </div>
+            <img src={Pic2} alt="" />
+          </div>
+          <div className={styles.second}>
+            <div className={styles.text}>
+              <h3>Transfers</h3>
+              <h2>Instant transfers</h2>
+              <p>Send money across borders in seconds without waiting for traditional banking delays.</p>
+              <Link to={'/about'}>
+                Learn
+                <svg 
+                    className={styles.arrow}
+                    width="14" 
+                    height="14" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="#0a0402" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="10 5 16 13 10 20" />
+                  </svg>
+              </Link>
+            </div>
+            <img src={Pic3} alt="" />
+          </div>
+          <div className={styles.second}>
+            <div className={styles.text}>
+              <h3>Access</h3>
+              <h2>Global access</h2>
+              <p>Manage your accounts from any country with full functionality at your fingertips.</p>
+              <Link to={'/about'}>
+                Learn
+                <svg 
+                    className={styles.arrow}
+                    width="14" 
+                    height="14" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="#0a0402" 
+                    strokeWidth="2" 
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="10 5 16 13 10 20" />
+                  </svg>
+              </Link>
+            </div>
+            <img src={Pic4} alt="" />
+          </div>
+        </div>
+      </section>
+      <section className={styles.growth}>
+        <div className={styles.topG}>
+          <div className={styles.topGLeft}>
+            <h2>Growth</h2>
+            <h1>Numbers that speak for themselves</h1>
+          </div>
+          <div className={styles.topGRight}>
+            <p>Swiss International Bank has grown rapidly because people trust us with their money. Our customers move millions everyday through a platform designed for simplicity and speed.</p>
+            <Link to={isLoggedIn ? '/home' : '/login'}>Explore</Link>
+          </div>
+        </div>
+        <div className={styles.bottomG}>
+          <div className={styles.first}>
+            <h1>500K</h1>
+            <h4>Active users worldwide</h4>
+          </div>
+          <div className={styles.second}>
+            <div className={styles.image}>
+              <img src={Pic5} alt="" />
+            </div>
+            <div className={styles.text}>
+              <h1>2.3B</h1>
+              <h4>Transactions processed</h4>
+            </div>
+          </div>
+          <div className={styles.second}>
+            <div className={styles.text}>
+              <h1>4.8</h1>
+              <h4>App store rating</h4>
+            </div>
+            <div className={styles.image}>
+              <img src={Pic6} alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className={styles.steps}>
+        <div className={styles.step}>
+          <div className={styles.one}>
+            <header className={styles.head}>
+              <h3>01</h3>
+              <h2>Real control</h2>
+            </header>
+            <div className={styles.main}>
+              <div className={styles.text}>
+                <h3>Control</h3>
+                <h1>You decide how your money moves</h1>
+                <p>Set spending limits, freeze cards instantly, and monitor every transaction in real time. No waiting for customer service. No bureaucracy.</p>
+                <div className={styles.btns}>
+                  <Link className={styles.reg} to={isLoggedIn ? '/home' : '/login'}>Discover</Link>
+                  <Link to={'/about'}>
+                    Learn
+                    <svg 
+                      className={styles.arrow}
+                      width="14" 
+                      height="14" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="10 5 16 13 10 20" />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+              <img src={Pic7} alt="" />
+            </div>
+          </div>
+          <div className={styles.one}>
+            <header className={styles.head}>
+              <h3>01</h3>
+              <h2>Real control</h2>
+            </header>
+            <div className={styles.main}>
+              <div className={styles.text}>
+                <h3>Control</h3>
+                <h1>You decide how your money moves</h1>
+                <p>Set spending limits, freeze cards instantly, and monitor every transaction in real time. No waiting for customer service. No bureaucracy.</p>
+                <div className={styles.btns}>
+                  <Link className={styles.reg} to={isLoggedIn ? '/home' : '/login'}>Discover</Link>
+                  <Link to={'/about'}>
+                    Learn
+                    <svg 
+                      className={styles.arrow}
+                      width="14" 
+                      height="14" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="10 5 16 13 10 20" />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+              <img src={Pic7} alt="" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
+
+export default LandingPage
