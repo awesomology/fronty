@@ -1,8 +1,8 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import Logo from '../assets/logo.svg'
-import WebFlow from '../assets/Logo1.svg'
-import Marker from '../assets/marker.svg'
+import Logo from '/favicon.png'
+import LogoText from '/logoText.png'
+import Marker from '../assets/marker.jpg'
 import Pic1 from '../assets/pic1.svg'
 import Pic2 from '../assets/pic2.svg'
 import Pic3 from '../assets/pic3.svg'
@@ -17,6 +17,7 @@ import Insta from '../assets/instagram.svg'
 import x from '../assets/x.svg'
 // import In from '../assets/linkedIn.svg'
 // import Yt from '../assets/youtube.svg'
+import ThemeToggle from '../components/ThemeToggle'; 
 import styles from '../styles/LandingPage.module.css'
 
 function LandingPage() {
@@ -63,7 +64,10 @@ function LandingPage() {
       <header ref={headerRef} className={styles.header}>
         <div className={styles.top}>
           <div className={styles.leftTop}>
-            <img src={Logo} alt="Swiss Bank Logo" />
+            <div style={{ display: 'flex' }}>
+              <img src={Logo} alt="Swiss Bank Logo" />
+              <img src={LogoText} alt="Swiss Bank Logo" style={{ scale: 0.8 }} />
+            </div>
             <ul>
               <li>
                 <Link to="/about">About us</Link>
@@ -95,6 +99,7 @@ function LandingPage() {
             </ul>
           </div>
           <div className={styles.rightTop}>
+            <ThemeToggle/>
             <Link to='/login'>Sign In</Link>
             <Link to='/register' className={styles.reg}>Register</Link>
           </div>
@@ -475,7 +480,7 @@ function LandingPage() {
               <p>Entrepreneur, Milan</p>
             </div>
             <hr />
-            <img src={WebFlow} alt="" />
+            {/* <img src={} alt="" /> */}
           </div>
         </div>
       </section>

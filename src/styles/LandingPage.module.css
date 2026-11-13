@@ -1,6 +1,9 @@
-:root {
-    --btn-shadow: inset 1px -3px 4px rgba(10, 4, 2, 0.15), inset -1px 0 4px rgba(10, 4, 2, 0.15);
-    --btn-shadow-color: inset 1px -3px 4px #1c72b8, inset -1px 0 4px #1c72b8;
+a {
+    background: none;
+
+    &:hover {
+        background: none;
+    }
 }
 .header {
     padding: 7px 40px;
@@ -19,7 +22,6 @@
         align-items: center;
 
         img {
-            width: 100px;
             height: 40px;
         }
         ul {
@@ -36,12 +38,12 @@
         .arrow {
             margin-left: auto;
             transition: transform 0.2s ease;
-            color: #ffffff;  /* Dark gray color */
+            stroke: var(--text-primary);
         }
 
         .arrowUp {
             transform: rotate(180deg);
-            color: #E91908;  /* Red when open */
+            stroke: var(--accent-hover);
         }
     }
     .rightTop {
@@ -54,11 +56,11 @@
             box-shadow: var(--btn-shadow);
 
             &:hover {
-                background-color: #0a040226;
+                background-color: var(--bg-btn-hover);
             }
         }
         .reg {
-            background-color: #248fe7;
+            background-color: var(--accent);
             box-shadow: var(--btn-shadow-color);
 
             &:hover {

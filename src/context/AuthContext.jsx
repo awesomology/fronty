@@ -17,7 +17,7 @@ export function AuthProvider({ children }) {
             if (token) {
                 try {
                     // Verify token with backend
-                    const response = await api.get('/auth/me');
+                    const response = await api.get('accounts/');
                     setUser(response.data);
                 } catch (err) {
                     // Token is invalid or expired
@@ -36,7 +36,7 @@ export function AuthProvider({ children }) {
     const login = async (email, password) => {
         setError(null);
         try {
-            const response = await api.post('/auth/login', { email, password });
+            const response = await api.post('/accounts/login', { email, password });
             const { token, user } = response.data;
 
             // Save token to localStorage

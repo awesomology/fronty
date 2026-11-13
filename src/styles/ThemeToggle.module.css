@@ -1,0 +1,25 @@
+/* components/ThemeToggle.module.css */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition-theme);
+  padding: 0;
+}
+
+.toggle:hover {
+  background-color: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.toggle svg {
+  flex-shrink: 0;
+  display: block;
+}
