@@ -1,0 +1,60 @@
+.body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        max-width: 300px;
+
+        img {
+            width: 130px;
+        }
+
+        .errorField {
+            min-width: 262px;
+            max-width: 262px;
+        }
+        form {
+            display: grid;
+            gap: 7px;
+
+            .inputGroup {
+                display: grid;
+                gap: 7px;
+
+                input {
+                    border: 1px solid #c0bfbf;
+                    border-radius: 10px;
+                    padding: 10px 5px;
+                    width: 262px;
+                    min-width: 262px;
+                    max-width: 262px;
+
+                    &:focus {
+                        outline: 1px solid #248fe7;
+                    }
+                }
+                button {
+                    position: relative;
+                    top: -35px;
+                    right: -245px;
+                    width: fit-content;
+                }
+            }
+            > button {
+                border-radius: 10px;
+                padding: 10px 0;
+                background: #248fe7;
+            }
+        }
+    }
+}

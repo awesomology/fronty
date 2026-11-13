@@ -1,6 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Logo from '../assets/logo.svg'
+import WebFlow from '../assets/Logo1.svg'
 import Marker from '../assets/marker.svg'
 import Pic1 from '../assets/pic1.svg'
 import Pic2 from '../assets/pic2.svg'
@@ -9,18 +10,26 @@ import Pic4 from '../assets/pic4.svg'
 import Pic5 from '../assets/pic5.svg'
 import Pic6 from '../assets/pic6.svg'
 import Pic7 from '../assets/pic7.svg'
+import Pic8 from '../assets/Pic8.svg'
+import Pic9 from '../assets/Pic9.svg'
+import FaBook from '../assets/facebook.svg'
+import Insta from '../assets/instagram.svg'
+import x from '../assets/x.svg'
+// import In from '../assets/linkedIn.svg'
+// import Yt from '../assets/youtube.svg'
 import styles from '../styles/LandingPage.module.css'
 
 function LandingPage() {
   const isLoggedIn = localStorage.getItem('stoken')
   const [ isOpen, setIsOpen ] = useState(false)
   const dropdownRef = useRef(null)
-  const dropdownBtn = useRef(null)
+  const dropdownBtnRef = useRef(null)
+  const headerRef = useRef(null)
   console.log(isLoggedIn)
 
   useEffect(() => {
     function handleClickOutside(event) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target) && dropdownBtn.current && !dropdownBtn.current.contains(event.target)) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target) && dropdownBtnRef.current && !dropdownBtnRef.current.contains(event.target) && headerRef.current && !headerRef.current.contains(event.target)) {
         setIsOpen(false)
       }
     }
@@ -51,7 +60,7 @@ function LandingPage() {
   }
   return (
     <>
-      <header className={styles.header}>
+      <header ref={headerRef} className={styles.header}>
         <div className={styles.top}>
           <div className={styles.leftTop}>
             <img src={Logo} alt="Swiss Bank Logo" />
@@ -66,7 +75,7 @@ function LandingPage() {
                 <Link to="/blog">Blog</Link>
               </li>
               <li>
-                <Link ref={dropdownBtn} style={{ display: 'flex', alignItems: 'center', textAlign: 'center' }} onClick={toggleDropdown} to='#'>
+                <Link ref={dropdownBtnRef} style={{ display: 'flex', alignItems: 'center', textAlign: 'center' }} onClick={toggleDropdown} to='#'>
                   Resources
                   <svg 
                     className={`${styles.arrow} ${isOpen ? styles.arrowUp : ''}`}
@@ -357,14 +366,80 @@ function LandingPage() {
           </div>
           <div className={styles.one}>
             <header className={styles.head}>
-              <h3>01</h3>
-              <h2>Real control</h2>
+              <h3>02</h3>
+              <h2>No fees</h2>
             </header>
             <div className={styles.main}>
               <div className={styles.text}>
-                <h3>Control</h3>
-                <h1>You decide how your money moves</h1>
-                <p>Set spending limits, freeze cards instantly, and monitor every transaction in real time. No waiting for customer service. No bureaucracy.</p>
+                <h3>Savings</h3>
+                <h1>Banking without the hidden charges</h1>
+                <p>We built this bank to be honest. No surprise fees, no minimum balances, no tricks. You keep what you earn.</p>
+                <div className={styles.btns}>
+                  <Link className={styles.reg} to={isLoggedIn ? '/home' : '/login'}>Discover</Link>
+                  <Link to={'/about'}>
+                    Learn
+                    <svg 
+                      className={styles.arrow}
+                      width="14" 
+                      height="14" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="10 5 16 13 10 20" />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+              <img src={Pic7} alt="" />
+            </div>
+          </div>
+          <div className={styles.one}>
+            <header className={styles.head}>
+              <h3>03</h3>
+              <h2>Fast setup</h2>
+            </header>
+            <div className={styles.main}>
+              <div className={styles.text}>
+                <h3>Speed</h3>
+                <h1>Open an account in minutes</h1>
+                <p>No paperwork. No waiting. Download the app, verify your identity, and start banking immediately. It's that simple.</p>
+                <div className={styles.btns}>
+                  <Link className={styles.reg} to={isLoggedIn ? '/home' : '/login'}>Discover</Link>
+                  <Link to={'/about'}>
+                    Learn
+                    <svg 
+                      className={styles.arrow}
+                      width="14" 
+                      height="14" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="currentColor" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="10 5 16 13 10 20" />
+                    </svg>
+                  </Link>
+                </div>
+              </div>
+              <img src={Pic7} alt="" />
+            </div>
+          </div>
+          <div className={styles.one}>
+            <header className={styles.head}>
+              <h3>04</h3>
+              <h2>Customer service</h2>
+            </header>
+            <div className={styles.main}>
+              <div className={styles.text}>
+                <h3>Support</h3>
+                <h1>Help when you need it most</h1>
+                <p>Our team works around the clock to answer your question and solve problems. Banking never sleeps, and neither do we.</p>
                 <div className={styles.btns}>
                   <Link className={styles.reg} to={isLoggedIn ? '/home' : '/login'}>Discover</Link>
                   <Link to={'/about'}>
@@ -389,6 +464,126 @@ function LandingPage() {
             </div>
           </div>
         </div>
+      </section>
+      <section className={styles.ratings}>
+        <img src={Pic7} alt="" />
+        <div className={styles.review}>
+          <h1>"I switched to Swiss International Bank and never looked back. The app is clean, fast, and I actually understand what's happening with my money."</h1>
+          <div className={styles.cred}>
+            <div className={styles.name}>
+              <h3>Maria Rossi</h3>
+              <p>Entrepreneur, Milan</p>
+            </div>
+            <hr />
+            <img src={WebFlow} alt="" />
+          </div>
+        </div>
+      </section>
+      <section className={styles.start}>
+        <div className={styles.top}>
+          <h1>Start banking today</h1>
+          <p>Join thousands of users who've taken control of their finances with Swiss International Bank.</p>
+          <div>
+            <Link className={styles.reg} to='/login'>Login</Link>
+            <Link to='/about'>Learn more</Link>
+          </div>
+        </div>
+        <img src={Pic8} alt="" />
+      </section>
+      <section className={styles.loop}>
+        <div className={styles.top}>
+          <h1>Stay in the loop</h1>
+          <p>Get banking tips and product updates delivered straight to your inbox.</p>
+          <div>
+            <input type="text" placeholder='Enter your email' />
+            <button id="subscribe" className={styles.reg}>Subscribe</button>
+          </div>
+          <small>We respect your privacy. Unsubscribe anytime from any email.</small>
+        </div>
+        <img src={Pic9} alt="" />
+      </section>
+      <footer>
+        <div className={styles.main}>
+          <div className={styles.one}>
+            <img src={Logo} alt="" />
+            <p>Stay informed with Swiss International Bank updates.</p>
+            <div className={styles.form}>
+              <input type="text" placeholder='Email address' />
+              <button id="subscribe">Subscribe</button>
+            </div>
+            <small>By subscribing you agree to our <Link to={'/privacy-policy'}><small>Privacy Policy</small></Link> and consent to receive updates.</small>
+          </div>
+          <div className={styles.two}>
+            <div className={styles.linkList}>
+              <h3>Company</h3>
+              <ul>
+                <li><Link to='/about'>About us</Link></li>
+                <li><Link to='/services'>Services</Link></li>
+                <li><Link to='/blog'>Blog</Link></li>
+                <li><Link to='/contact'>Contact</Link></li>
+                <li><Link to='/careers'>Careers</Link></li>
+              </ul>
+            </div>
+            <div className={styles.linkList}>
+              <h3>Support</h3>
+              <ul>
+                <li><Link to='/help'>Help center</Link></li>
+                <li><Link to='/faq'>FAQ</Link></li>
+                <li><Link to='/security'>Security</Link></li>
+                <li><Link to='/status'>Status</Link></li>
+                <li><Link to='/documentation'>Documentation</Link></li>
+              </ul>
+            </div>
+            <div className={styles.linkList}>
+              <h3>Company</h3>
+              <ul>
+                <li>
+                  <Link to='https://www.facebook.com'>
+                    {/* <img src={FaBook} alt="" /> */}
+                    Facebook
+                  </Link>
+                </li>
+                <li>
+                  <Link to='/https://www.instagram.com'>
+                    {/* <img src={Insta} alt="" /> */}
+                    Instagram
+                  </Link>
+                </li>
+                <li>
+                  <Link to='https://www.x.com'>
+                    {/* <img src={x} alt="" /> */}
+                    X
+                  </Link>
+                </li>
+                <li>
+                  <Link to='https://www.linkedin.com'>
+                    {/* <img src={In} alt="" /> */}
+                    LinkedIn
+                  </Link>
+                </li>
+                <li>
+                  <Link to='https://www.youtube.com'>
+                    {/* <img src={Yt} alt="" /> */}
+                    YouTube
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div className={styles.foot}>
+          <p>© 2026 Swiss International Bank. All rights reserved.</p>
+          <ul>
+            <li><Link to='/privacy-policy'>Privacy policy</Link></li>
+            <li><Link to='/terms-of-service'>Terms of service</Link></li>
+            <li><Link to='/cookie-settings'>Cookie settings</Link></li>
+          </ul>
+        </div>
+      </footer>
+      <section className={styles.help}>
+        <h2>Need more help?</h2>
+        <p>Reach out to our support team for anything else.</p>
+        <Link to='https://t.me/swiss_bank'>Contact us</Link>
       </section>
     </>
   )
