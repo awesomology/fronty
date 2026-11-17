@@ -1,37 +1,57 @@
-import React, { useRef, useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import Logo from '/favicon.png'
-import LogoText from '/logoText.png'
-import Marker from '../assets/marker.jpg'
-import Pic1 from '../assets/pic1.svg'
-import Pic2 from '../assets/pic2.svg'
-import Pic3 from '../assets/pic3.svg'
-import Pic4 from '../assets/pic4.svg'
-import Pic5 from '../assets/pic5.svg'
-import Pic6 from '../assets/pic6.svg'
-import Pic7 from '../assets/pic7.svg'
-import Pic8 from '../assets/Pic8.svg'
-import Pic9 from '../assets/Pic9.svg'
-import FaBook from '../assets/facebook.svg'
-import Insta from '../assets/instagram.svg'
-import x from '../assets/x.svg'
-// import In from '../assets/linkedIn.svg'
-// import Yt from '../assets/youtube.svg'
-import ThemeToggle from '../components/ThemeToggle'; 
-import styles from '../styles/LandingPage.module.css'
+import React, { useRef, useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import Logo from '/favicon.png';
+import LogoText from '/logoText.png';
+import Marker from '../assets/marker.png';
+import Pic1 from '../assets/pic1.svg';
+import Pic2 from '../assets/pic2.svg';
+import Pic3 from '../assets/pic3.svg';
+import Pic4 from '../assets/pic4.svg';
+import Pic5 from '../assets/pic5.svg';
+import Pic6 from '../assets/pic6.svg';
+import Pic7 from '../assets/pic7.svg';
+import Pic8 from '../assets/Pic8.svg';
+import Pic9 from '../assets/Pic9.svg';
+import FaBook from '../assets/facebook.svg';
+import Insta from '../assets/instagram.svg';
+import x from '../assets/x.svg';
+// import In from '../assets/linkedIn.svg';
+// import Yt from '../assets/youtube.svg';
+import ThemeToggle from '../components/ThemeToggle';
+import { useTheme } from '../context/ThemeContext';
+import lightWFlow from '../assets/Webflow/WebflowLight.svg';
+import darkWFlow from '../assets/Webflow/WebflowDark.svg';
+import styles from '../styles/LandingPage.module.css';
+import { title } from '../hooks/title';
 
 function LandingPage() {
-  const isLoggedIn = localStorage.getItem('stoken')
+  const isLoggedIn = localStorage.getItem('user')
   const [ isOpen, setIsOpen ] = useState(false)
+  const [ isROpen, setIsROpen ] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { isDark } = useTheme()
   const dropdownRef = useRef(null)
+  const dropdownRRef = useRef(null)
   const dropdownBtnRef = useRef(null)
   const headerRef = useRef(null)
-  console.log(isLoggedIn)
+  const mobileMenuRef = useRef(null)
 
+  title("Function")
   useEffect(() => {
     function handleClickOutside(event) {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target) && dropdownBtnRef.current && !dropdownBtnRef.current.contains(event.target) && headerRef.current && !headerRef.current.contains(event.target)) {
         setIsOpen(false)
+      }
+    }
+    function handleRClickOutside(event) {
+      if (dropdownRRef.current && !dropdownRRef.current.contains(event.target) && dropdownBtnRef.current && !dropdownBtnRef.current.contains(event.target) && headerRef.current && !headerRef.current.contains(event.target)) {
+        setIsROpen(false)
+      }
+    }
+    function handleMClickOutside(event) {
+      if (mobileMenuRef.current && !mobileMenuRef.current.contains(event.target) && dropdownBtnRef.current && !dropdownBtnRef.current.contains(event.target) && headerRef.current && !headerRef.current.contains(event.target)) {
+        setIsROpen(false)
+        setMenuOpen(false)
       }
     }
 
@@ -40,24 +60,51 @@ function LandingPage() {
         setIsOpen(false)
       }
     }
+    function handleRKeyDown(event) {
+      if (event.key === 'Escape' && isROpen) {
+        setIsROpen(false)
+      }
+    }
+    function handleMKeyDown(event) {
+      if (event.key === 'Escape' && menuOpen) {
+        setMenuOpen(false)
+      }
+    }
     
     // Add event listener when dropdown is open
     if (isOpen) {
       document.addEventListener('mousedown', handleClickOutside)
       document.addEventListener('keydown', handleKeyDown)
     }
+    if (isROpen) {
+      document.addEventListener('mousedown', handleRClickOutside)
+      document.addEventListener('keydown', handleRKeyDown)
+    }
+    if (menuOpen) {
+      document.addEventListener('mousedown', handleMClickOutside)
+      document.addEventListener('keydown', handleMKeyDown)
+    }
     
     // Cleanup event listener
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
       document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('mousedown', handleRClickOutside)
+      document.removeEventListener('keydown', handleRKeyDown)
+      document.removeEventListener('mousedown', handleMClickOutside)
+      document.removeEventListener('keydown', handleMKeyDown)
     }
-  }, [isOpen])
+  }, [isOpen, isROpen, menuOpen])
 
   const toggleDropdown = (e) => {
-    e.preventDefault() // Prevent navigation
-    e.stopPropagation() // Stop event from bubbling
+    e.preventDefault()
+    e.stopPropagation()
     setIsOpen(!isOpen)
+  }
+  const mobileRRemove = (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setIsROpen(!isROpen)
   }
   return (
     <>
@@ -65,45 +112,215 @@ function LandingPage() {
         <div className={styles.top}>
           <div className={styles.leftTop}>
             <div style={{ display: 'flex' }}>
-              <img src={Logo} alt="Swiss Bank Logo" />
-              <img src={LogoText} alt="Swiss Bank Logo" style={{ scale: 0.8 }} />
+              <a href="/">
+                <img src={Logo} alt="Swiss Bank Logo" />
+                <img src={LogoText} alt="Swiss Bank Logo" style={{ scale: 0.8 }} />
+              </a>
             </div>
-            <ul>
-              <li>
-                <Link to="/about">About us</Link>
-              </li>
-              <li>
-                <Link to="/services">Services</Link>
-              </li>
-              <li>
-                <Link to="/blog">Blog</Link>
-              </li>
-              <li>
-                <Link ref={dropdownBtnRef} style={{ display: 'flex', alignItems: 'center', textAlign: 'center' }} onClick={toggleDropdown} to='#'>
-                  Resources
-                  <svg 
-                    className={`${styles.arrow} ${isOpen ? styles.arrowUp : ''}`}
-                    width="14" 
-                    height="14" 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    stroke="#0a0402" 
-                    strokeWidth="2" 
-                    strokeLinecap="round" 
-                    strokeLinejoin="round"
-                  >
-                    <polyline points="6 9 12 15 18 9" />
-                  </svg>
-                </Link>
-              </li>
-            </ul>
+            <nav>
+              <ul>
+                <li>
+                  <Link to="/about">About us</Link>
+                </li>
+                <li>
+                  <Link to="/services">Services</Link>
+                </li>
+                <li>
+                  <Link to="/blog">Blog</Link>
+                </li>
+                <li>
+                  <Link ref={dropdownBtnRef} style={{ display: 'flex', alignItems: 'center', textAlign: 'center' }} onClick={toggleDropdown} to='#'>
+                    Resources
+                    <svg 
+                      className={`${styles.arrow} ${isOpen ? styles.arrowUp : ''}`}
+                      width="14" 
+                      height="14" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="#0a0402" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </Link>
+                </li>
+              </ul>
+            </nav>
           </div>
           <div className={styles.rightTop}>
             <ThemeToggle/>
-            <Link to='/login'>Sign In</Link>
-            <Link to='/register' className={styles.reg}>Register</Link>
+            {isLoggedIn ? <Link to='/login'>Dashboard</Link> 
+            : <>
+                <Link to='/login'>Sign In</Link>
+                <Link to='/register' className={styles.reg}>Register</Link>
+              </>}
+            <button onClick={() => setMenuOpen(!menuOpen)} className={styles.mobileMenu}>
+              <div>
+                {menuOpen ?
+                  <svg
+                    width="18" 
+                    height="18" 
+                    viewBox="0 0 24 24" 
+                    fill="none" 
+                    stroke="currentColor" 
+                    strokeWidth="2"
+                    strokeLinecap="round" 
+                    strokeLinejoin="round"
+                  >
+                    <line x1="1" y1="1" x2="24" y2="24" />
+                    <line x1="1" y1="24" x2="24" y2="1" />
+                  </svg>
+                :
+                <>
+                  <div></div>
+                  <div></div>
+                  <div></div>
+                </>
+                }
+              </div>
+            </button>
           </div>
         </div>
+        { menuOpen && (
+          <>
+            <nav className={styles.leftTopM} ref={mobileMenuRef}>
+              <ul>
+                <li>
+                  <Link to="/about">About us</Link>
+                </li>
+                <li>
+                  <Link to="/services">Services</Link>
+                </li>
+                <li>
+                  <Link to="/blog">Blog</Link>
+                </li>
+                <li>
+                  <Link ref={dropdownBtnRef} style={{ display: 'flex', alignItems: 'center', textAlign: 'center' }} onClick={mobileRRemove} to='#'>
+                    Resources
+                    <svg 
+                      className={`${styles.arrow} ${isROpen ? styles.arrowUp : ''}`}
+                      width="14" 
+                      height="14" 
+                      viewBox="0 0 24 24" 
+                      fill="none" 
+                      stroke="#0a0402" 
+                      strokeWidth="2" 
+                      strokeLinecap="round" 
+                      strokeLinejoin="round"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </Link>
+                </li>
+              </ul>
+              { isROpen && (
+                <div className={`${styles.dropDown} ${isROpen ? styles.dropDownEffect : ''}`} ref={dropdownRRef}>
+                  <div className={styles.columns}>
+                    <h3>Getting started</h3>
+                    <div className={styles.options}>
+                      <img src={Marker} alt=">" />
+                      <div>
+                        <h2>Open account</h2>
+                        <p>Start banking in minutes with our app</p>
+                      </div>
+                    </div>
+                    <div className={styles.options}>
+                      <img src={Marker} alt=">" />
+                      <div>
+                        <h2>Mobile banking</h2>
+                        <p>Manage money from anywhere anytime</p>
+                      </div>
+                    </div>
+                    <div className={styles.options}>
+                      <img src={Marker} alt=">" />
+                      <div>
+                        <h2>Our platform</h2>
+                        <p>Built for speed and security</p>
+                      </div>
+                    </div>
+                    <div className={styles.options}>
+                      <img src={Marker} alt=">" />
+                      <div>
+                        <h2>Security features</h2>
+                        <p>Your funds protected always</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={styles.columns}>
+                    <h3>Banking essentials</h3>
+                    <div className={styles.options}>
+                      <img src={Marker} alt=">" />
+                      <div>
+                        <h2>Accounts</h2>
+                        <p>Choose the right account for you</p>
+                      </div>
+                    </div>
+                    <div className={styles.options}>
+                      <img src={Marker} alt=">" />
+                      <div>
+                        <h2>Transfers</h2>
+                        <p>Send money fast and easy</p>
+                      </div>
+                    </div>
+                    <div className={styles.options}>
+                      <img src={Marker} alt=">" />
+                      <div>
+                        <h2>Payments</h2>
+                        <p>Pay bills without the hassle</p>
+                      </div>
+                    </div>
+                    <div className={styles.options}>
+                      <img src={Marker} alt=">" />
+                      <div>
+                        <h2>Savings</h2>
+                        <p>Grow your money over time</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={styles.columns}>
+                    <h3>Learn more</h3>
+                    <div className={styles.options}>
+                      <img src={Marker} alt=">" />
+                      <div>
+                        <h2>Digital banking</h2>
+                        <p>Everything you need in one place</p>
+                      </div>
+                    </div>
+                    <div className={styles.options}>
+                        <img src={Marker} alt=">" />
+                        <div>
+                          <h2>Insights</h2>
+                          <p>Track spending and save smarter</p>
+                        </div>
+                    </div>
+                    <div className={styles.options}>
+                        <img src={Marker} alt=">" />
+                        <div>
+                          <h2>Support</h2>
+                          <p>Help when you need it most</p>
+                        </div>
+                    </div>
+                    <div className={styles.options}>
+                        <img src={Marker} alt=">" />
+                        <div>
+                          <h2>Contact us</h2>
+                          <p>Reach our team anytime</p>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div className={styles.rightTop}>
+                {isLoggedIn ? <Link to='/login'>Dashboard</Link> 
+                : <>
+                    <Link to='/login'>Sign In</Link>
+                    <Link to='/register' className={styles.reg}>Register</Link>
+                  </>}
+              </div>
+            </nav>
+          </>)}
         { isOpen && (
           <div className={`${styles.dropDown} ${isOpen ? styles.dropDownEffect : ''}`} ref={dropdownRef}>
             <div className={styles.columns}>
@@ -210,7 +427,7 @@ function LandingPage() {
               <p>Manage your money from anywhere. Swiss International Bank puts your finances in your pocket with a mobile-first platform built for the modern world.</p>
             </div>
             <div className={styles.btns}>
-              <Link className={styles.reg} to={isLoggedIn ? '/home' : '/login'}>Get started</Link>
+              <Link className={styles.reg} to={'/login'}>Get started</Link>
               <Link to='/about'>Learn more</Link>
             </div>
           </div>
@@ -249,7 +466,7 @@ function LandingPage() {
             <img src={Pic2} alt="" />
           </div>
           <div className={styles.second}>
-            <div className={styles.text}>
+            <div className={styles.texts}>
               <h3>Transfers</h3>
               <h2>Instant transfers</h2>
               <p>Send money across borders in seconds without waiting for traditional banking delays.</p>
@@ -273,7 +490,7 @@ function LandingPage() {
             <img src={Pic3} alt="" />
           </div>
           <div className={styles.second}>
-            <div className={styles.text}>
+            <div className={styles.texts}>
               <h3>Access</h3>
               <h2>Global access</h2>
               <p>Manage your accounts from any country with full functionality at your fingertips.</p>
@@ -480,7 +697,7 @@ function LandingPage() {
               <p>Entrepreneur, Milan</p>
             </div>
             <hr />
-            {/* <img src={} alt="" /> */}
+            <img src={isDark ? lightWFlow : darkWFlow} alt="" />
           </div>
         </div>
       </section>
@@ -581,7 +798,7 @@ function LandingPage() {
           <ul>
             <li><Link to='/privacy-policy'>Privacy policy</Link></li>
             <li><Link to='/terms-of-service'>Terms of service</Link></li>
-            <li><Link to='/cookie-settings'>Cookie settings</Link></li>
+            {/* <li><Link to='/cookie-settings'>Cookie settings</Link></li> */}
           </ul>
         </div>
       </footer>

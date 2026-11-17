@@ -1,5 +1,5 @@
 // context/ThemeContext.jsx
-import React, { createContext, useState, useEffect, useContext } from 'react';
+import React, { createContext, useState, useEffect, useContext, useMemo } from 'react';
 
 const ThemeContext = createContext();
 
@@ -38,7 +38,6 @@ export function ThemeProvider({ children }) {
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
-  // In ThemeContext.jsx
   useEffect(() => {
     const handleStorageChange = (e) => {
       if (e.key === 'theme' && e.newValue) {
@@ -54,11 +53,7 @@ export function ThemeProvider({ children }) {
     setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
   };
 
-  const value = {
-    theme,
-    toggleTheme,
-    isDark: theme === 'dark',
-  };
+  const value = useMemo(() => ({ theme, toggleTheme, isDark: theme === 'dark' }), [theme])
 
   return (
     <ThemeContext.Provider value={value}>

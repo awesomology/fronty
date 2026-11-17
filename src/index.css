@@ -4,31 +4,32 @@
 }
 @font-face {
   font-family: 'inter-semi-bold';
-  src: url(./styles/fonts/Inter/static/Inter_18pt-SemiBold.ttf);
+  src: url(./styles/fonts/Inter/static/Inter_18pt-SemiBold.ttf) format('truetype');
 }
 @font-face {
   font-family: 'inter-bold';
-  src: url(./styles/fonts/Inter/static/Inter_18pt-ExtraBold.ttf);
+  src: url(./styles/fonts/Inter/static/Inter_18pt-ExtraBold.ttf) format('truetype');
 }
 /* ===== Light Theme (default) ===== */
 :root,
-[data-theme="light"] {
+[data-theme = 'light'] {
   /* Backgrounds */
-  --bg-primary: #D1E3FA;
-  --bg-secondary: #1C72B8;
+  --bg-primary: #d1e3fa;
+  --bg-secondary:#1c72b8;
   --bg-tertiary: #eaeaea;
+  --bg-nav-item: #c4dcf0;
   --bg-card: #c1dcff;
-  --bg-hover: #dbebff;
+  --bg-hover:#dbebff;
 
   /* Text */
   --text-primary: #0a0402;
-  --text-secondary: #504e4e;
+  --text-secondary:#504e4e;
   --text-muted: #888888;
-  --text-inverse: #ffffff;
+  --text-inverse:#ffffff;
 
   /* Borders */
   --border-color: #e0e0e0;
-  --border-strong: #cccccc;
+  --border-strong:#cccccc;
 
   /* Brand / Accent */
   --accent: #0066ff;
@@ -58,9 +59,10 @@
   --bg-primary: #0F2027;
   --bg-secondary: #203A43;
   --bg-tertiary: #242427;
+  --bg-nav-item: #7e909e;
   --bg-card: #1d3e49;
   --bg-hover: #255261;
-  --bg-btn-hover: #0a040280;
+  --bg-btn-hover:#0a040280;
 
   /* Text */
   --text-primary: #f5f5f5;
@@ -100,6 +102,22 @@ body {
   transition: var(--transition-theme);
   font-family: system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+
+  h1, h2, h3, h4, h5, h6, p, div, button, a {
+    font-family: 'inter', sans-serif;
+    font-size: 14px;
+    margin: 0;
+  }
+  button {
+    background: none;
+    border: none;
+    padding: 0;
+    align-items: center;
+    cursor: pointer;
+  }
+  a {
+    text-decoration: none;
+  }
 }
 
 a {
@@ -111,19 +129,4 @@ a {
 a:hover {
   background: var(--accent-hover);
 }
-body {
-  h1, h2, h3, h4, h5, h6, p, div, button, a {
-    font-family: 'inter', sans-serif;
-    font-size: 14px;
-    margin: 0;
-  }
-  button {
-    background: none;
-    border: none;
-    padding: 0;
-    align-items: center;
-  }
-  a {
-    text-decoration: none;
-  }
-}
+

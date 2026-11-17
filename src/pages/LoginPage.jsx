@@ -1,7 +1,12 @@
-import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext'
-import styles from '../styles/LoginPage.module.css'
+import { useState } from 'react';
+import { Link, replace, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import ThemeToggle from '../components/ThemeToggle'; 
+
+import BackDrop from '../assets/backdrop.jpg'
+import LoadingOverlay from '../ui/LoadingOverlay'
+import styles from '../styles/LoginPage.module.css';
+import { title } from '../hooks/title';
 
 const EyeOpen = () => (
   <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="#999" strokeWidth="2">
@@ -18,61 +23,82 @@ const EyeOff = () => (
 
 function LoginPage() {
     const navigate = useNavigate()
+    const location = useLocation()
 
-    const [email, setEmail] = useState("")
-    const [password, setPassword] = useState("")
+    const [identifier, setIdentifier] = useState("")
+    const [pin, setPin] = useState("")
     const [error, setError] = useState("")
-    const [showPassword, setShowPassword] = useState(false)
+    const [showPin, setShowPin] = useState(false)
     const [loading, setLoading] = useState(false)
 
+    const { login } = useAuth()
+
+    title("Login | Function")
     const handleSubmit = async (e) => {
         e.preventDefault();
         setError("")
 
         // Basic Validation
-        if (!email || !password) {
+        if (!identifier || !pin) {
             setError("Please fill in all fields.")
             return
         }
 
         setLoading(true)
 
-        try {
-            const response = await fetch(`https://localhost:8000/api/users?email=${email}&password=${password}`)
-            const users = await response.json()
+        setTimeout(async () => {
+            try {
+                const response = await login(identifier, pin)
 
-            if (users.length > 0) {
-                login(users[0])
-                navigate("/dashboard")
-            } else {
-                setError("Invalid email or password. Please try again.")
+                if (response.success) {
+                    const destination = location.state?.from?.pathname || '/dashboard';
+                    navigate(destination, { replace: true });
+                } else {
+                    setError(response.error || "Invalid email or password. Please try again.")
+                }
+            } catch (err) {
+                setError(err.message || "Something went wrong.")
+            } finally {
+                setLoading(false)
             }
-        } catch (err) {
-            setError("Cannot connect to server. Make sure the server is running.")
-        } finally {
-            setLoading(false)
-        }
+        }, 3000)
+    }
+    if (error) {
+        setTimeout(() => {
+            setError("")
+        }, 20000)
     }
   return (
-    <div className={styles.body}>
-        <div className={styles.container}>
-            <img src={Logo} alt="" />
-            <p className={styles.errorField}>{error}</p>
-            <form onSubmit={handleSubmit}>
-                <div className={styles.inputGroup}>
-                    <label>Email</label>
-                    <input type="text" value={email} onChange={(e) => setEmail(e.target.value)} />
+    <>
+        {loading && (
+            <LoadingOverlay />
+        )}
+        <div className={styles.backDrop}></div>
+        <div className={styles.body}>
+            <div className={styles.container}>
+                <div>
+                    <h2>Gordon's <span>Ledger</span></h2>
                 </div>
-                <div className={styles.inputGroup}>
-                    <label>Password</label>
-                    <input type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} />
-                    <button type="button" onClick={() => setShowPassword(!showPassword)}>{showPassword ? <EyeOff /> : <EyeOpen />}</button>
-                </div>
-                <button type="submit" disabled={loading} style={{ opacity: loading ? 0.7 : 1, cursor: loading ? "not-allowed" : "pointer" }}>Log In</button>
-            </form>
-            <p>Don't have an account? <Link to='/register' style={{ color: "#248fe7" }}>Register</Link></p>
+                {error && (<p className={styles.errorField}>{error}</p>)}
+                <form onSubmit={handleSubmit}>
+                    <div className={styles.inputGroup}>
+                        <label>Email/Phone</label>
+                        <input type="text" value={identifier} onChange={(e) => setIdentifier(e.target.value)} autoComplete="username" />
+                    </div>
+                    <div className={styles.inputGroup}>
+                        <label>Pin</label>
+                        <div>
+                            <input type={showPin ? "text" : "password"} value={pin} onChange={(e) => setPin(e.target.value)} autoComplete="current-password" />
+                            <button type="button" onClick={() => setShowPin(!showPin)}>{showPin ? <EyeOff /> : <EyeOpen />}</button>
+                        </div>
+                    </div>
+                    <button type="submit" disabled={loading} style={{ opacity: loading ? 0.7 : 1, cursor: loading ? "not-allowed" : "pointer" }}>Log In</button>
+                </form>
+                <p>Don't have an account? <Link to='/register' className={styles.register}>Register</Link></p>
+            </div>
         </div>
-    </div>
+        {/* <ThemeToggle/> */}
+    </>
   )
 }
 

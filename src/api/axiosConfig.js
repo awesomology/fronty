@@ -1,8 +1,8 @@
-// services/axiosConfig.js
+// api/axiosConfig.js
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api', // Your backend URL
+  baseURL: 'http://localhost:8000/api/accounts', // Your backend URL
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
@@ -24,11 +24,32 @@ api.interceptors.request.use(
 // Response interceptor for auth errors
 api.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
     // If token expired or unauthorized
-    if (error.response?.status === 401) {
-      localStorage.removeItem('stoken');
-      window.location.href = '/login';
+    const originalRequest = error.config;
+
+    // If the error is 401 and we havene't already tried to refresh
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
+
+      try {
+        const refreshToken = localStorage.getItem('refresh_token');
+        if (!refreshToken) throw new Error("No refresh token");
+
+        const response = await axios.post('http://localhost:8000/api/token/refresh/', {
+          refresh: refreshToken
+        })
+        localStorage.setItem('stoken', response.data.access);
+        originalRequest.headers.Authorization = `Bearer ${response.data.access}`
+
+        return api(originalRequest)
+      } catch (refreshError) {
+        // Refresh failed (refresh token expired), force login
+        localStorage.removeItem('stoken');
+        localStorage.removeItem('refresh_token');
+        window.location.href = '/login';
+        return Promise.reject(refreshError);
+      }
     }
     return Promise.reject(error);
   }
