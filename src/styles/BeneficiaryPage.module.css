@@ -1,0 +1,290 @@
+.page {
+	max-width: 1400px;
+	width: 100%;
+}
+
+.header {
+	position: fixed;
+	width: 100%;
+	max-width: 1400px;
+	display: flex;
+  justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+	padding: 16px 20px;
+	padding-left: 10px;
+	background: var(--bg-card);
+	border-bottom: 1px solid var(--border-color);
+	z-index: 999;
+}
+
+.header .div { display: flex; align-items: center; gap: 15px; }
+
+.backBtn {
+	background: none;
+	border: none;
+	font-size: 15px;
+	color: var(--accent);
+	cursor: pointer;
+	font-weight: 600;
+	padding: 4px 0;
+}
+
+.backBtn {
+	margin-top: 4px;
+	width: 27px;
+	aspect-ratio: 1 / 1;
+	border-radius: 50%;
+	scale: 1.4;
+	transform: scaleX(-1);
+
+	&:hover {
+		background: var(--bg-nav-item);
+	}
+}
+
+.page .header h2 {
+	font-size: 20px;
+	font-family: 'inter-bold', sans-serif;
+}
+
+.main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.controls {
+  margin-bottom: 20px;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: var(--accent);
+}
+
+.statusMsg {
+  text-align: center;
+  color: var(--text-secondary);
+  padding: 40px;
+}
+
+.error {
+  color: var(--error);
+  font-size: 13px;
+  margin-bottom: 12px;
+  padding: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px dashed var(--border-strong);
+}
+
+.empty h3 {
+  font-family: 'inter-bold', sans-serif;
+  margin-bottom: 10px;
+}
+
+.empty p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 20px;
+  max-width: 380px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+}
+
+.primaryBtn {
+  padding: 12px 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryBtn:hover {
+  background: var(--accent-hover);
+}
+
+/* List */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  transition: border-color 0.2s;
+}
+
+.item:hover {
+  border-color: var(--border-strong);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.left h4 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.accountNumber {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sendBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sendBtn:hover {
+  background: var(--accent-hover);
+}
+
+.deleteBtn {
+  padding: 8px;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.deleteBtn:hover {
+  color: var(--error);
+  border-color: var(--error);
+}
+
+/* Confirm modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 4, 2, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.confirmCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 28px 24px;
+  width: 90%;
+  max-width: 380px;
+  box-shadow: var(--shadow-lg);
+}
+
+.confirmCard h4 {
+  font-family: 'inter-bold', sans-serif;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.confirmCard p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 22px;
+  line-height: 1.5;
+}
+
+.confirmActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.confirmActions button {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelBtn {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.dangerBtn {
+  background: var(--error);
+  color: white;
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}

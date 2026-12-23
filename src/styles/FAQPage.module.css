@@ -1,0 +1,145 @@
+.page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 80px 40px;
+}
+
+.kicker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.header {
+  max-width: 800px;
+  margin: 0 auto 80px;
+}
+
+.header h1 {
+  font-family: 'inter-bold', sans-serif;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+
+.header p {
+  font-size: 17px;
+  color: var(--text-secondary);
+  max-width: 560px;
+}
+
+.section {
+  max-width: 800px;
+  margin: 0 auto 60px;
+}
+
+.category {
+  font-family: 'inter-bold', sans-serif;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq {
+  border-bottom: 1px solid var(--border-color);
+  padding: 0;
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  cursor: pointer;
+  font-family: 'inter-semi-bold', sans-serif;
+  font-size: 17px;
+  color: var(--text-primary);
+  list-style: none;
+  transition: color 0.2s;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:hover {
+  color: var(--accent);
+}
+
+.chevron {
+  font-size: 20px;
+  color: var(--text-secondary);
+  transition: transform 0.2s;
+  font-weight: 300;
+}
+
+.faq[open] .chevron {
+  transform: rotate(45deg);
+}
+
+.faq p {
+  padding: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 700px;
+}
+
+.cta {
+  max-width: 600px;
+  margin: 80px auto 0;
+  text-align: center;
+  padding-top: 60px;
+  border-top: 1px solid var(--border-color);
+}
+
+.cta h2 {
+  font-family: 'inter-bold', sans-serif;
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.cta p {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.primaryBtn {
+  padding: 14px 32px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.primaryBtn:hover {
+  background: var(--accent-hover);
+}
+
+@media (max-width: 700px) {
+  .page { padding: 40px 20px; }
+  .header h1 { font-size: 36px; letter-spacing: -1px; }
+  .header p { font-size: 15px; }
+  .faq summary { font-size: 15px; padding: 20px 0; }
+  .faq p { font-size: 14px; }
+}

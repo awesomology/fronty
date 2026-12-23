@@ -1,0 +1,135 @@
+header.header {
+	display: flex;
+	gap: 15px;
+	padding: 10px;
+	/* position: fixed; */
+	background: var(--bg-nav-item);
+
+	.backBtn {
+		background: none;
+		border: none;
+		font-size: 16px;
+		color: var(--accent);
+		cursor: pointer;
+		font-weight: 600;
+	}
+
+	h2 {
+		font-size: 25px;
+		font-family: 'inter-bold', sans-serif;
+	}
+}
+
+main.transferMain {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0;
+	margin: 20px 0;
+	min-height: calc(100vh - 50px);
+
+	form.form {
+		display: grid;
+		gap: 20px;
+		background: var(--bg-card);
+		/* background: var(--bg-form); */
+		border: 1px dashed var(--border-color);
+		border-radius: 20px;
+		padding: 30px;
+		width: 50%;
+
+		.errorField {
+			color: var(--error);
+			text-align: center;
+		}
+
+		.row {
+			display: flex;
+			gap: 10px;
+			justify-content: space-between;
+			width: 100%;
+		}
+
+		.inputGroup {
+			display: grid;
+			gap: 8px;
+			width: 100%;
+
+			.select {
+				background: white;
+				/* background: var(--bg-action); */
+				padding: 5px;
+				margin-bottom: 15px;
+				border-radius: 10px;
+				outline: none;
+				border: none;
+
+				&:focus {
+					background: white;
+				}
+			}
+
+			label {
+				font-size: 10px;
+			}
+
+			input[required] {
+				background: white;
+				/* background: var(--bg-action); */
+				border: none;
+				padding: 7px;
+				border-radius: 10px;
+
+				&:focus {
+					/* border: 1px solid var(--accent); */
+					outline: 1px solid var(--accent);
+				}
+			}
+		}
+
+		button {
+			color: var(--text-secondary);
+			background: white;
+			/* background: var(--border-color); */
+			padding: 10px;
+			border-radius: 10px;
+
+			&:hover {
+				color: var(--text-primary);
+			}
+		}
+	}
+}
+
+.logo {
+	height: 40px;
+	justify-self: center;
+}
+
+@media (max-width: 650px) {
+	main.transferMain {
+		form.form {
+			width: 95%;
+
+			.row {
+				flex-direction: column;
+			}
+		}
+	}
+}
+
+@media (min-width: 650px) {
+	main.transferMain {
+		form.form {
+			min-width: 500px;
+		}
+	}
+}
+
+@media (max-width: 500px) {
+	main.transferMain {
+		form.form {
+			padding: 25px 15px;
+		}
+	}
+}

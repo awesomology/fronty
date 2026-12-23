@@ -1,0 +1,232 @@
+.page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  padding: 80px 40px;
+}
+.page > button {
+    color: var(--accent);
+    position: absolute;
+    top: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.kicker {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Header */
+.header {
+  max-width: 900px;
+  margin: 0 auto 80px;
+}
+
+.header h1 {
+  font-family: 'inter-bold', sans-serif;
+  font-size: 56px;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+
+.header p {
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+/* Featured post */
+.featured {
+  max-width: 900px;
+  margin: 0 auto 80px;
+  padding: 50px 0;
+  border-top: 2px solid var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.featured:hover {
+  opacity: 0.8;
+}
+
+.featuredMeta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.category {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.featured h2 {
+  font-family: 'inter-bold', sans-serif;
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+  max-width: 780px;
+}
+
+.featured p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin-bottom: 24px;
+}
+
+.readMore {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Row list */
+.list {
+  max-width: 900px;
+  margin: 0 auto 100px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 40px;
+  padding: 40px 0;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.row:hover {
+  background: var(--bg-hover);
+  margin: 0 -20px;
+  padding: 40px 20px;
+}
+
+.rowLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rowRight h2 {
+  font-family: 'inter-semi-bold', sans-serif;
+  font-size: 22px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.rowRight p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  max-width: 620px;
+}
+
+/* CTA */
+.cta {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding-top: 60px;
+  border-top: 1px solid var(--border-color);
+}
+
+.cta h2 {
+  font-family: 'inter-bold', sans-serif;
+  font-size: 32px;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.cta p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+.subscribeForm {
+  display: flex;
+  gap: 10px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.subscribeForm input {
+  flex: 1;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.subscribeForm input:focus {
+  border-color: var(--accent);
+}
+
+.subscribeForm button {
+  padding: 14px 24px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.subscribeForm button:hover {
+  background: var(--accent-hover);
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .page { padding: 40px 20px; }
+
+  .header h1 { font-size: 34px; letter-spacing: -1px; }
+  .header p { font-size: 15px; }
+
+  .featured { padding: 30px 0; }
+  .featured h2 { font-size: 26px; letter-spacing: -0.5px; }
+  .featured p { font-size: 14px; }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 30px 0;
+  }
+
+  .rowRight h2 { font-size: 18px; }
+  .rowRight p { font-size: 14px; }
+
+  .cta h2 { font-size: 24px; }
+  .subscribeForm { flex-direction: column; }
+}

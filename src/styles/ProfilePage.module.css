@@ -1,0 +1,359 @@
+.page {
+	max-width: 1400px;
+	width: 100%;
+}
+
+.header, .accHeader {
+	position: fixed;
+	width: 100%;
+	max-width: 1400px;
+	display: flex;
+  justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+	padding: 16px 20px;
+	padding-left: 10px;
+	background: var(--bg-card);
+	border-bottom: 1px solid var(--border-color);
+	z-index: 999;
+}
+
+.header .div { display: flex; align-items: center; gap: 15px; }
+
+.accHeader { justify-content: unset; }
+
+.backBtn {
+	background: none;
+	border: none;
+	font-size: 15px;
+	color: var(--accent);
+	cursor: pointer;
+	font-weight: 600;
+	padding: 4px 0;
+}
+
+.backBtn {
+	margin-top: 4px;
+	width: 27px;
+	aspect-ratio: 1 / 1;
+	border-radius: 50%;
+	scale: 1.4;
+	transform: scaleX(-1);
+
+	&:hover {
+		background: var(--bg-nav-item);
+	}
+}
+
+.page .header h2, .page .accHeader h2 {
+	font-size: 20px;
+	font-family: 'inter-bold', sans-serif;
+}
+
+.main {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	gap: 20px;
+	margin: 20px 0;
+	margin-top: 84px;
+}
+
+.clickable {
+	cursor: pointer;
+}
+
+.clickable:hover {
+	opacity: 0.4;
+}
+
+.avatarCard {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 70%;
+	height: 300px;
+	border-radius: 20px 20px 0 0;
+	background: var(--bg-tertiary);
+	margin: 0;
+	padding: 0;
+}
+
+.avatar {
+	display: flex;
+	align-items: center;
+	aspect-ratio: 1 / 1;
+	padding: 41px;
+	border-radius: 50%;
+	background: var(--bg-secondary);
+}
+
+.avatar p {
+	color: white;
+	font-family: "inter-bold", sans-serif;
+	font-size: 40px;
+}
+
+.userData {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 70%;
+	border-radius: 0 0 20px 20px;
+	background: var(--bg-tertiary);
+	margin: 0;
+	padding: 20px;
+}
+
+.userData .row {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	padding: 20px 0;
+	border-bottom: 1px solid #aaa9a949;
+}
+
+.userData .row:last-child {
+	border: none;
+}
+
+.row h3,
+.row h1 div {
+	color: var(--text-muted);
+}
+
+.row h1 {
+	display: flex;
+	gap: 5px;
+}
+
+.row h1 div {
+	margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+
+	.avatarCard,
+	.userData {
+		width: 95%;
+	}
+}
+
+@media (max-width: 700px) {
+	.avatarCard {
+		height: 200px;
+	}
+
+	.avatarCard,
+	.userData {
+		width: 95%;
+	}
+
+	.avatar {
+		padding: 30px;
+	}
+}
+
+/* Avatar wrapper to position camera button */
+.avatarWrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.avatarImg {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+  font-family: 'inter-bold', sans-serif;
+}
+
+/* Camera button overlapping the avatar */
+.cameraBtn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  border: 3px solid var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cameraBtn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.cameraBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading spinner inside the camera button */
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Remove picture button */
+.removePicBtn {
+  background: none;
+  border: none;
+  color: var(--error);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.removePicBtn:hover {
+  opacity: 0.8;
+}
+
+.confirmOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 4, 2, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.confirmCard {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 28px 24px;
+  width: 90%;
+  max-width: 380px;
+  box-shadow: var(--shadow-lg);
+  animation: slideUp 0.25s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.confirmCard h4 {
+  font-size: 17px;
+  font-family: 'inter-bold', sans-serif;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.confirmCard p {
+  color: var(--text-secondary);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.confirmActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.confirmActions button {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancelBtn {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.cancelBtn:hover {
+  background: var(--border-color);
+}
+
+.dangerBtn {
+  background: var(--error);
+  color: white;
+}
+
+.dangerBtn:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+.dangerBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.errorText {
+  color: var(--error);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* Accounts view */
+.accountRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 98%;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-bottom: 10px;
+}
+
+.accountRow h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.accountRow p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: monospace;
+}

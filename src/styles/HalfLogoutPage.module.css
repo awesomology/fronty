@@ -1,0 +1,145 @@
+.body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	width: 100vw;
+	background: var(--bg-primary);
+	padding: 20px;
+}
+
+.card {
+	width: 100%;
+	max-width: 400px;
+	background: var(--bg-card);
+	padding: 40px 30px;
+	/* padding-top: 10px; */
+	border-radius: 20px;
+	border: 1px solid var(--border-color);
+	box-shadow: var(--shadow-lg);
+	text-align: center;
+}
+
+/* Avatar circle */
+.avatar {
+	width: 72px;
+	height: 72px;
+	margin: 0 auto 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+	color: white;
+	font-size: 32px;
+	font-weight: bold;
+	font-family: "inter-bold", sans-serif;
+}
+
+.card h1 {
+	font-family: "inter-bold", sans-serif;
+	font-size: 22px;
+	color: var(--text-primary);
+	margin-bottom: 8px;
+}
+
+.card>h2 {
+	font-family: 'inter-bold', sans-serif;
+	font-size: x-large;
+	margin-bottom: 15px;
+	color: var(--text-primary);
+
+	span {
+		background: linear-gradient(to top right, #B9A323, #F5D76E, #B9A323);
+		background-clip: text;
+		-webkit-background-clip: text;
+		color: transparent;
+		-webkit-text-fill-color: transparent;
+	}
+}
+
+.subtitle {
+	color: var(--text-secondary);
+	font-size: 14px;
+	margin-bottom: 28px;
+}
+
+/* Form */
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-bottom: 20px;
+}
+
+.form input {
+	padding: 14px 16px;
+	border: 1px solid var(--border-strong);
+	border-radius: 12px;
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	font-size: 18px;
+	letter-spacing: 4px;
+	text-align: center;
+	outline: none;
+	transition: border-color 0.2s;
+}
+
+.form input:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.15);
+}
+
+.form input::placeholder {
+	letter-spacing: normal;
+	font-size: 14px;
+	color: var(--text-muted);
+}
+
+.form button {
+	padding: 14px;
+	background: var(--accent);
+	color: white;
+	border-radius: 12px;
+	border: none;
+	font-weight: 600;
+	font-size: 15px;
+	cursor: pointer;
+	transition: background 0.2s;
+}
+
+.form button:hover:not(:disabled) {
+	background: var(--accent-hover);
+}
+
+.form button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* Error */
+.error {
+	background: rgba(239, 68, 68, 0.15);
+	color: var(--error);
+	padding: 10px;
+	border-radius: 8px;
+	font-size: 13px;
+	margin: 0;
+}
+
+/* Switch account */
+.switchBtn {
+	background: none;
+	border: none;
+	color: var(--text-secondary);
+	font-size: 13px;
+	cursor: pointer;
+	padding: 8px;
+	transition: color 0.2s;
+}
+
+.switchBtn {
+	span:hover {
+		color: var(--accent);
+	}
+}

@@ -1,0 +1,271 @@
+/* ============================================================
+   Features page — editorial list layout
+   ============================================================ */
+
+.page {
+  width: 100%;
+  /* Fills the app shell; keeps content from stretching on ultrawide */
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+  color: var(--text-primary);
+}
+
+/* ── Hero ─────────────────────────────────────────────────── */
+.hero {
+  padding: 96px 0 64px;
+}
+
+.heroInner {
+  max-width: 680px;
+}
+
+.eyebrow {
+  font-family: 'inter-semi-bold', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 20px;
+}
+
+.heroTitle {
+  font-family: 'inter-bold', sans-serif;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  color: var(--text-primary);
+}
+
+.heroLead {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 52ch;
+}
+
+/* ── Features section ─────────────────────────────────────── */
+.features {
+  padding: 56px 0 96px;
+  border-top: 1px solid var(--border-color);
+}
+
+.featuresInner {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+/* Left rail */
+.sectionAside {
+  position: sticky;
+  top: 96px;
+}
+
+.sectionLabel {
+  font-family: 'inter-semi-bold', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+.sectionTitle {
+  font-family: 'inter-semi-bold', sans-serif;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Right list */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 20px;
+  align-items: baseline;
+  padding: 26px 0;
+  border-top: 1px solid var(--border-color);
+  transition: background-color 0.2s ease;
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.row:hover {
+  background-color: var(--bg-hover);
+}
+
+.index {
+  font-family: 'inter-semi-bold', sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rowTitle {
+  font-family: 'inter-semi-bold', sans-serif;
+  font-size: 17px;
+  letter-spacing: -0.005em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.rowDesc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 48ch;
+}
+
+/* Link is quiet until hovered — avoids 8 repeated loud CTAs */
+.rowLink {
+  font-family: 'inter-semi-bold', sans-serif;
+  font-size: 13px;
+  color: var(--accent);
+  background: transparent;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.row:hover .rowLink,
+.rowLink:focus-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.rowLink:hover {
+  color: var(--accent-hover);
+  background: transparent;
+}
+
+/* ── CTA band ─────────────────────────────────────────────── */
+.cta {
+  /* Breaks out of the padded .page to span full width */
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 64px 0;
+  transition: var(--transition-theme);
+  color: white;
+}
+
+.ctaInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.ctaTitle {
+  font-family: 'inter-bold', sans-serif;
+  font-size: 26px;
+  letter-spacing: -0.015em;
+  margin: 0 0 6px;
+}
+
+.ctaLead {
+  font-size: 15px;
+  opacity: 0.85;
+  margin: 0;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'inter-semi-bold', sans-serif;
+  font-size: 14px;
+  box-shadow: var(--btn-shadow);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.ctaBtn:hover {
+  background: var(--bg-hover);
+  transform: translateY(-1px);
+}
+
+.ctaBtn:active {
+  transform: translateY(0);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .featuresInner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .sectionAside {
+    position: static;
+  }
+
+  .row {
+    grid-template-columns: 36px 1fr;
+    gap: 14px;
+  }
+
+  .rowLink {
+    grid-column: 2;
+    opacity: 1;              /* Always visible on touch devices */
+    transform: none;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 560px) {
+  .page,
+  .ctaInner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .hero {
+    padding: 64px 0 44px;
+  }
+
+  .features {
+    padding: 40px 0 64px;
+  }
+
+  .ctaInner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ctaBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

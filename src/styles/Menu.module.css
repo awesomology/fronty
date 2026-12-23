@@ -1,0 +1,77 @@
+.button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	border: 1px solid var(--border-color);
+	color: var(--text-primary);
+	cursor: pointer;
+	transition: var(--transition-theme);
+	padding: 0;
+
+	&:hover {
+		background-color: rgba(10, 4, 2, 0.15);
+		border-color: var(--border-strong);
+	}
+}
+
+.menu {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	position: fixed;
+	background: var(--bg-card);
+	padding: 10px;
+	border-radius: 10px 0 0 10px;
+	top: 0;
+	right: 0;
+	transform: translate(700px, 50px);
+	min-width: 300px;
+	opacity: 0;
+	animation: slideOut 0.2s ease-out;
+
+	button, a {
+		display: flex;
+		width: 100%;
+		justify-content: start;
+		align-items: center;
+		gap: 10px;
+		padding: 25px 10px !important;
+
+		h3 {
+			margin-bottom: 2px;
+		}
+	}
+}
+
+.openMenu {
+	display: flex;
+	opacity: 1;
+	transform: translate(0, 50px);
+	animation: slideIn 0.2s ease-in;
+}
+@keyframes slideIn {
+	from {
+		transform: translate(40px, 50px);
+		opacity: 0;
+	}
+
+	to {
+		transform: translate(0, 50px);
+		opacity: 1;
+	}
+}
+
+@keyframes slideOut {
+	from {
+		transform: translate(0, 50px);
+		opacity: 1;
+	}
+
+	to {
+		transform: translate(40px, 50px);
+		opacity: 0;
+	}
+}

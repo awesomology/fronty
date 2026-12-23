@@ -2,7 +2,9 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/api/accounts', // Your backend URL
+  baseURL: import.meta.env.VITE_API_BASE_URL, // Your backend URL
+  // baseURL: 'https://backy-lvti.onrender.com/api/accounts', // Your backend URL
+  // baseURL: 'http://localhost:8000/api/accounts', // Your backend URL
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',
@@ -28,7 +30,7 @@ api.interceptors.response.use(
     // If token expired or unauthorized
     const originalRequest = error.config;
 
-    // If the error is 401 and we havene't already tried to refresh
+    // If the error is 401 and we haven't already tried to refresh
     if (error.response?.status === 401 && !originalRequest._retry) {
       originalRequest._retry = true;
 
@@ -36,7 +38,7 @@ api.interceptors.response.use(
         const refreshToken = localStorage.getItem('refresh_token');
         if (!refreshToken) throw new Error("No refresh token");
 
-        const response = await axios.post('http://localhost:8000/api/token/refresh/', {
+        const response = await axios.post('https://backy-lvti.onrender.com/api/token/refresh/', {
           refresh: refreshToken
         })
         localStorage.setItem('stoken', response.data.access);

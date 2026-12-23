@@ -1,0 +1,92 @@
+/* .body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 30px;
+    gap: 30px;
+    width: 100vw;
+    height: 100vh;
+
+    .card {
+        color: black;
+        background: rgb(255, 237, 202);
+        width: 100%;
+        padding: 60px;
+        border-radius: 10px;
+
+        &> h1 {
+            font-size: 60px;
+            font-family: 'inter-bold';
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid black;
+        }
+    }
+} */
+
+/* ConfirmRegistrationPage.module.css */
+.body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	padding: 20px;
+	background: var(--bg-primary);
+}
+
+.card {
+	width: 100%;
+	max-width: 500px;
+	background: var(--bg-card);
+	padding: 40px 30px;
+	border-radius: 16px;
+	border: 1px solid var(--border-color);
+	text-align: center;
+	box-shadow: var(--shadow-lg);
+}
+
+.iconCircle {
+	width: 72px;
+	height: 72px;
+	margin: 0 auto 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 50%;
+	background-color: var(--bg-hover);
+	color: var(--accent);
+}
+
+.card h1 {
+	font-family: "inter-bold";
+	font-size: 26px;
+	color: var(--text-primary);
+	margin-bottom: 12px;
+}
+
+.card p {
+	color: var(--text-secondary);
+	line-height: 1.6;
+	margin-bottom: 24px;
+}
+
+.hint {
+	padding-top: 20px;
+	border-top: 1px solid var(--border-color);
+	font-size: 14px;
+	color: var(--text-muted);
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+}
+
+.hint a {
+	color: var(--accent);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.hint a:hover {
+	text-decoration: underline;
+}

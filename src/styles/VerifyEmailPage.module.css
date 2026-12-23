@@ -1,0 +1,246 @@
+.body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 100vw;
+	min-height: 100vh;
+	padding: 20px 0;
+
+	.card {
+		width: 90%;
+		max-width: 400px;
+		background: var(--bg-card);
+		padding: 20px;
+		border-radius: 10px;
+		box-shadow: var(--shadow-lg);
+
+		h1 {
+			font-size: 30px;
+			font-family: "inter-bold";
+		}
+	}
+
+	.error {
+		background: var(--error);
+		text-align: center;
+		margin: 12px 0;
+		border-radius: 6px;
+		padding: 5px;
+	}
+
+	.errorMessage {
+		h1 {
+			margin-bottom: 10px;
+		}
+
+		.mailApp {
+			background: whitesmoke;
+			border-radius: 10px;
+			padding: 7px;
+
+			.head {
+				padding-bottom: 6px;
+				border-bottom: 1px solid #00000079;
+				color: black;
+
+				span {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					width: 25px;
+					height: 25px;
+					border-radius: 50%;
+
+					svg {
+						margin-bottom: 3px;
+					}
+				}
+			}
+
+			.content {
+				color: black;
+
+				.top {
+					margin: 15px 0;
+					display: flex;
+					justify-content: space-between;
+
+					div {
+						display: flex;
+						align-items: center;
+						gap: 5px;
+
+						h3 {
+							font-family: 'inter-semi-bold';
+						}
+
+						span {
+							padding: 5px;
+						}
+					}
+				}
+
+				.bottom {
+					position: relative;
+					background: rgb(210, 210, 255);
+					width: 100%;
+					min-height: 100px;
+					padding: 5px 10px;
+					border-radius: 10px;
+
+					p {
+						position: relative;
+						width: 100%;
+
+						span {
+							text-decoration: underline;
+						}
+
+						svg {
+							position: absolute;
+							top: 50%;
+							transform: translateY(10px);
+							stroke: var(--accent);
+						}
+					}
+				}
+			}
+		}
+
+		.bobsyouruncle {
+			display: flex;
+			gap: 5px;
+
+			p {
+				font-size: 12px;
+			}
+
+			button {
+				font-size: 12px;
+			}
+		}
+
+		button {
+			color: var(--accent);
+		}
+	}
+
+	.successMessage {
+		display: grid;
+		background: var(--bg-card);
+		padding: 40px 30px;
+		border-radius: 16px;
+		border: 1px solid var(--border-color);
+		box-shadow: var(--shadow-lg);
+
+		h1 {
+			text-align: center;
+			margin-bottom: 20px;
+		}
+
+		p {
+			margin-bottom: 20px;
+		}
+
+		a {
+			border: none;
+			padding: 12px;
+			background: var(--accent);
+			color: white;
+			border-radius: 10px;
+			text-align: center;
+			font-weight: 600;
+		}
+	}
+}
+
+/* VerifyEmailPage.module.css — add this */
+.resendCard h2 {
+	font-family: "inter-bold";
+	font-size: 22px;
+	margin-bottom: 12px;
+}
+
+.resendCard p {
+	color: var(--text-secondary);
+	margin-bottom: 24px;
+	font-size: 14px;
+}
+
+.inputGroup {
+	display: grid;
+	gap: 8px;
+	margin-bottom: 20px;
+}
+
+.inputGroup label {
+	font-family: "inter-semi-bold";
+	font-size: 14px;
+	color: var(--text-primary);
+}
+
+.inputGroup input {
+	padding: 12px;
+	border: 1px solid var(--border-strong);
+	border-radius: 10px;
+	background: var(--bg-primary);
+	color: var(--text-primary);
+	font-size: 14px;
+	outline: none;
+}
+
+.inputGroup input:focus {
+	border-color: var(--accent);
+}
+
+.resendBtn {
+	width: 100%;
+	padding: 12px;
+	background: var(--accent);
+	color: white;
+	border-radius: 10px;
+	font-weight: 600;
+	cursor: pointer;
+	border: none;
+	margin-bottom: 15px;
+}
+
+.resendBtn:hover {
+	background: var(--accent-hover);
+}
+
+.success {
+	color: var(--success);
+	font-size: 14px;
+	padding: 10px;
+	background: rgba(34, 197, 94, 0.15);
+	border-radius: 8px;
+	margin-bottom: 15px;
+}
+
+.backBtn {
+	background: none;
+	border: none;
+	color: var(--text-secondary);
+	cursor: pointer;
+	font-size: 14px;
+	padding: 8px;
+}
+
+.backBtn:hover {
+	color: var(--accent);
+}
+
+@media (max-width: 400px) {
+	.body .card {
+		padding: 20px 10px;
+	}
+
+	.body .card h1 {
+		font-size: 23px;
+	}
+
+	.resendCard h2 {
+		font-size: 21px;
+	}
+}
