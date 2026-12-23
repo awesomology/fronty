@@ -35,7 +35,7 @@ const PAYMENT_OPTIONS = [
     currency: 'USD',
     enabled: true,
     payToLabel: 'Send to (PayPal email)',
-    payTo: 'The payment details will be provided shortly.',        // TODO: your PayPal email
+    payTo: import.meta.env.VITE_PP_ADDRESS,        // TODO: your PayPal email
     // payTo: 'payments@example.com',        // TODO: your PayPal email
     // optional: link the user can click instead of copy/paste
     // link: 'https://paypal.com/paypalme/yourhandle', // TODO
@@ -48,7 +48,7 @@ const PAYMENT_OPTIONS = [
     currency: 'USD',
     enabled: true,
     payToLabel: 'Send to (Zelle phone or email)',
-    payTo: 'The payment details will be provided shortly.',
+    payTo: import.meta.env.VITE_Z_ADDRESS,
     // payTo: '+1 (555) 123-4567',           // TODO
     instructions: 'Use your bank app → Zelle → send to the number above.',
   },
