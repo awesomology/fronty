@@ -22,10 +22,10 @@ import { useEffect } from "react";
 
 export function useTitle(title, addExtra=true) {
     useEffect(() => {
-        document.title = addExtra ? `${title} | Function` : title;
+        document.title = addExtra ? `${title} | Gordon's Ledger` : title;
 
         return () => {
-            document.title = addExtra ? `${title} | Function` : title;
+            document.title = addExtra ? `${title} | Gordon's Ledger` : title;
         };
     }, []);
 }

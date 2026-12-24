@@ -13,7 +13,7 @@ function ScrollToTop() {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-    const preserveList = ["/dashboard", "/notifications"];
+    const preserveList = ["/dashboard", "/notifications", "/"];
 
     // Save scroll live, so we always have the latest position
     const save = () => {
@@ -28,7 +28,7 @@ function ScrollToTop() {
 
   useEffect(() => {
     // Pages where we WANT to restore
-    const preserveList = ["/transactions", "/dashboard", "/notifications"];
+    const preserveList = ["/transactions", "/dashboard", "/notifications", "/"];
 
     if (!preserveList.includes(pathname)) {
       window.scrollTo(0, 0);

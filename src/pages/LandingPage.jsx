@@ -63,7 +63,7 @@ function LandingPage() {
   const themeRef = useRef(null);
   const exploreRef = useRef(null);
 
-  useTitle("Function", false);
+  useTitle("Gordon's Ledger", false);
 
   //#region Function Section
   useEffect(() => {
@@ -815,7 +815,8 @@ function LandingPage() {
                 <li><Link to='/about'>About us</Link></li>
                 <li><Link to='/services'>Services</Link></li>
                 <li><Link to='/blog'>Blog</Link></li>
-                <li><Link to='https://t.me/gordons_bank'>Contact</Link></li>
+                <li><Link to='#'>Contact</Link></li>
+                {/* <li><Link to='https://t.me/gordons_bank'>Contact</Link></li> */}
                 {/* <li><Link to='/careers'>Careers</Link></li> */}
               </ul>
             </div>
@@ -878,7 +879,8 @@ function LandingPage() {
       <section className={styles.help}>
         <h2>Need more help?</h2>
         <p>Reach out to our support team for anything else.</p>
-        <Link to='https://t.me/gordons_bank'>Contact us</Link>
+        <Link to='#'>Contact us</Link>
+        {/* <Link to='https://t.me/gordons_bank'>Contact us</Link> */}
       </section>
     </div>
   )
