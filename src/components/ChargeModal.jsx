@@ -48,8 +48,8 @@ const PAYMENT_OPTIONS = [
     type: 'fiat',
     label: 'Zelle',
     currency: 'USD',
-    enabled: false,
-    // enabled: import.meta.env.VITE_Z_ENABLED === "true",
+    // enabled: false,
+    enabled: import.meta.env.VITE_Z_ENABLED === "true",
     payToLabel: 'Send to (Zelle phone or email)',
     payTo: import.meta.env.VITE_Z_ADDRESS,
     // payTo: '+1 (555) 123-4567',           // TODO
@@ -60,11 +60,11 @@ const PAYMENT_OPTIONS = [
     type: 'fiat',
     label: 'Cash App',
     currency: 'USD',
-    enabled: false,
-    // enabled: import.meta.env.VITE_CA_ENABLED === "true",
+    // enabled: false,
+    enabled: import.meta.env.VITE_CA_ENABLED === "true",
     payToLabel: 'Send to ($cashtag)',
-    payTo: '$yourcashtag',                // TODO
-    link: 'https://cash.app/$yourcashtag',
+    payTo: import.meta.env.VITE_CA_ADDRESS,                // TODO
+    // link: 'https://cash.app/$yourcashtag',
     instructions: 'Include your order ID in the note.',
   },
 
