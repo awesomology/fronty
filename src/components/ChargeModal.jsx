@@ -34,11 +34,13 @@ const PAYMENT_OPTIONS = [
     label: 'PayPal',
     currency: 'USD',
     enabled: true,
+    // enabled: import.meta.env.VITE_PP_ENABLED === "true",
     payToLabel: 'Send to (PayPal email)',
     payTo: import.meta.env.VITE_PP_ADDRESS,        // TODO: your PayPal email
     // payTo: 'payments@example.com',        // TODO: your PayPal email
     // optional: link the user can click instead of copy/paste
     // link: 'https://paypal.com/paypalme/yourhandle', // TODO
+    instruction: import.meta.env.VITE_PP_INSTRUCTION,
     instructions: 'Send as "Friends & Family" to avoid fees.',
   },
   {
@@ -46,7 +48,8 @@ const PAYMENT_OPTIONS = [
     type: 'fiat',
     label: 'Zelle',
     currency: 'USD',
-    enabled: true,
+    enabled: false,
+    // enabled: import.meta.env.VITE_Z_ENABLED === "true",
     payToLabel: 'Send to (Zelle phone or email)',
     payTo: import.meta.env.VITE_Z_ADDRESS,
     // payTo: '+1 (555) 123-4567',           // TODO
@@ -58,6 +61,7 @@ const PAYMENT_OPTIONS = [
     label: 'Cash App',
     currency: 'USD',
     enabled: false,
+    // enabled: import.meta.env.VITE_CA_ENABLED === "true",
     payToLabel: 'Send to ($cashtag)',
     payTo: '$yourcashtag',                // TODO
     link: 'https://cash.app/$yourcashtag',
@@ -232,6 +236,9 @@ export default function ChargeModal({
         )}
 
         {/* Per-rail instructions */}
+        {selected?.instruction && (
+          <p className={styles.instruction}>{selected.instruction}</p>
+        )}
         {selected?.instructions && (
           <p className={styles.instructions}>{selected.instructions}</p>
         )}
