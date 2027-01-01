@@ -33,7 +33,7 @@ const PAYMENT_OPTIONS = [
     type: 'fiat',
     label: 'PayPal',
     currency: 'USD',
-    enabled: true,
+    enabled: import.meta.env.VITE_PP_ENABLED === "true",
     // enabled: import.meta.env.VITE_PP_ENABLED === "true",
     payToLabel: 'Send to (PayPal email)',
     payTo: import.meta.env.VITE_PP_ADDRESS,        // TODO: your PayPal email
@@ -237,7 +237,7 @@ export default function ChargeModal({
 
         {/* Per-rail instructions */}
         {selected?.instruction && (
-          <p className={styles.instruction}>{selected.instruction}</p>
+          <p className={styles.instructions}>{selected.instruction}</p>
         )}
         {selected?.instructions && (
           <p className={styles.instructions}>{selected.instructions}</p>
